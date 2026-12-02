@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#285641">
+  <title>Card Circle · Meet over a game</title>
+  <style>
+    :root{--green:#285641;--ink:#21372a;--muted:#64766b;--line:#dce7dc;--cream:#faf9f3}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif;line-height:1.5}
+    header{background:#fff;border-bottom:1px solid var(--line);padding:18px max(20px,calc((100vw - 1050px)/2));font-weight:800}
+    .mark{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:7px;border-radius:8px;background:var(--green);color:#fff;font-size:20px}
+    main{max-width:1050px;margin:auto;padding:28px 20px 60px}
+    .hero{position:relative;overflow:hidden;min-height:330px;padding:48px;border-radius:25px;background:#dcebdd}
+    .eyebrow{margin:0 0 12px;color:#437c5b;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    h1,h2{font-family:Georgia,serif;letter-spacing:-.04em}h1{max-width:620px;margin:0 0 16px;font-size:clamp(38px,5vw,62px);line-height:1.08}h1 em{color:var(--green)}
+    .hero p:not(.eyebrow){max-width:550px;margin:0 0 24px;color:#506957}
+    .button{display:inline-block;border-radius:12px;background:var(--green);color:#fff;padding:14px 20px;font-weight:800;text-decoration:none}.button:hover{background:#193d2c}
+    .cards{position:absolute;right:48px;top:80px;font-family:Georgia,serif;font-size:95px;letter-spacing:-.2em;transform:rotate(-10deg);opacity:.35;pointer-events:none}
+    section{margin-top:36px}h2{font-size:31px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    article{border:1px solid var(--line);border-radius:18px;background:#fff;padding:22px}article .icon{font-size:31px}article h3{margin:10px 0 6px;font-size:17px}article p{margin:0;color:var(--muted);font-size:14px}
+    .note{margin-top:26px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:17px 20px;color:var(--muted);font-size:14px}
+    .note strong{color:var(--ink)}.note a{color:var(--green)}
+    @media(max-width:760px){.hero{padding:34px 28px;min-height:0}.cards{display:none}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><span class="mark">♣</span> Card Circle · UIUC</header>
+  <main>
+    <div class="hero">
+      <p class="eyebrow">A place at the table</p>
+      <h1>Meet people over a <em>real game.</em></h1>
+      <p>Find an in-person card game that fits your week. Read the rules, join a table, chat before you meet, and arrive already knowing a few names.</p>
+      <a class="button" id="launch-link" href="https://happy-meadow-63a91b6a.tunnl.gg/">Open the live Card Circle preview →</a>
+      <div class="cards" aria-hidden="true">♠ ♥ ♣</div>
+    </div>
+    <section>
+      <p class="eyebrow">What you can try</p>
+      <h2>Start with a game in person</h2>
+      <div class="grid">
+        <article><div class="icon">🀄</div><h3>Find a table</h3><p>Browse the calendar and open quick guides for Mahjong, Dou Dizhu, or Crazy Eights.</p></article>
+        <article><div class="icon">♣</div><h3>Meet the players</h3><p>Join a table, see who is going, and say hello in its chat before you meet.</p></article>
+        <article><div class="icon">✓</div><h3>Build trust</h3><p>Sign in with an Illinois email. Late cancellation costs 5 points; on-time arrival can restore them.</p></article>
+      </div>
+    </section>
+    <p class="note"><strong>Classroom preview:</strong> The app behind the button runs from a campus-connected computer and may be offline between class sessions. The listed game sessions are examples, not confirmed events. If the button is unavailable, return during the next class preview.</p>
+  </main>
+</body>
+</html>
