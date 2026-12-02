@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#285641">
   <title>Card Circle · Meet over a game</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem('cardCircleTheme') === 'dark' ? 'dark' : 'light';</script>
   <style>
     :root{--green:#285641;--ink:#21372a;--muted:#64766b;--line:#dce7dc;--cream:#faf9f3}
     *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif;line-height:1.5}
@@ -21,11 +22,25 @@
     article{border:1px solid var(--line);border-radius:18px;background:#fff;padding:22px}article .icon{font-size:31px}article h3{margin:10px 0 6px;font-size:17px}article p{margin:0;color:var(--muted);font-size:14px}
     .note{margin-top:26px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:17px 20px;color:var(--muted);font-size:14px}
     .note strong{color:var(--ink)}.note a{color:var(--green)}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1050px;margin:auto}
+    .theme-toggle{border:1px solid #bed2c4;border-radius:999px;background:#fff;color:var(--green);padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer}
+    html[data-theme="dark"]{color-scheme:dark;--green:#b5ebc5;--ink:#edf5ee;--muted:#b9cbbd;--line:#3b5041;--cream:#111b16}
+    html[data-theme="dark"] body{background:var(--cream);color:var(--ink)}
+    html[data-theme="dark"] header,html[data-theme="dark"] article,html[data-theme="dark"] .note{background:#1b2b22;color:var(--ink)}
+    html[data-theme="dark"] .hero{background:#23412f}
+    html[data-theme="dark"] .button{background:#367e59;color:#fff}
+    html[data-theme="dark"] .button:hover{background:#459b6c}
+    html[data-theme="dark"] .theme-toggle{background:#1c3024;color:var(--ink);border-color:var(--line)}
+    html[data-theme="dark"] .theme-toggle:hover{background:#2a4733}
+    html[data-theme="dark"] .mark{background:#367e59;color:#fff}
+    html[data-theme="dark"] .eyebrow{color:#ace2bb}
+    html[data-theme="dark"] .hero p:not(.eyebrow){color:#c6d9ca}
+    html[data-theme="dark"] .cards{color:#d8eddd}
     @media(max-width:760px){.hero{padding:34px 28px;min-height:0}.cards{display:none}.grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <header><span class="mark">♣</span> Card Circle · UIUC</header>
+  <header><div class="topline"><span><span class="mark">♣</span> Card Circle · UIUC</span><button class="theme-toggle" type="button" aria-pressed="false">Dark mode</button></div></header>
   <main>
     <div class="hero">
       <p class="eyebrow">A place at the table</p>
@@ -45,5 +60,23 @@
     </section>
     <p class="note"><strong>Classroom preview:</strong> The app behind the button runs from a campus-connected computer and may be offline between class sessions. The listed game sessions are examples, not confirmed events. If the button is unavailable, return during the next class preview.</p>
   </main>
+<script>
+  const themeButton = document.querySelector('.theme-toggle');
+  const launchLink = document.getElementById('launch-link');
+  const previewAddress = launchLink.href;
+  function showTheme() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeButton.textContent = dark ? 'Light mode' : 'Dark mode';
+    themeButton.setAttribute('aria-pressed', String(dark));
+    launchLink.href = dark ? `${previewAddress}?theme=dark` : previewAddress;
+  }
+  themeButton.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('cardCircleTheme', next);
+    showTheme();
+  });
+  showTheme();
+</script>
 </body>
 </html>
